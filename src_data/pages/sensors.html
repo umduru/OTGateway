@@ -48,6 +48,7 @@
                 <li><a href="/sensors.html" aria-current="page" data-i18n>sensors.name</a></li>
                 <li><a href="/upgrade.html" data-i18n>upgrade.name</a></li>
                 <li><a href="/network.html" data-i18n>network.name</a></li>
+                <li><a href="/logs.html" data-i18n>logs.name</a></li>
               </ul>
             </details>
           </li>
@@ -78,6 +79,7 @@
           <li><a href="/sensors.html" role="button" class="nav-action" aria-current="page" data-i18n>sensors.name</a></li>
           <li><a href="/upgrade.html" role="button" class="nav-action" data-i18n>upgrade.name</a></li>
           <li><a href="/network.html" role="button" class="nav-action" data-i18n>network.name</a></li>
+          <li><a href="/logs.html" role="button" class="nav-action" data-i18n>logs.name</a></li>
         </ul>
       </nav>
     </header>
@@ -169,6 +171,8 @@
                       <option value="50" data-i18n data-legacy-only="true" hidden disabled>sensors.types.ntcTemp</option>
                       <option value="51" data-i18n>sensors.types.dallasTemp</option>
                       <option value="52" data-i18n>sensors.types.bluetooth</option>
+                      <option value="53" data-i18n>sensors.types.dht11</option>
+                      <option value="54" data-i18n>sensors.types.dht22</option>
                       <option value="253" data-i18n>sensors.types.heatSetpointTemp</option>
                       <option value="254" data-i18n>sensors.types.manual</option>
                       <option value="255" data-i18n>sensors.types.notConfigured</option>
@@ -180,7 +184,7 @@
               <div class="grid">
                 <label class="hidden">
                   <span data-i18n>sensors.gpio</span>
-                  <input type="number" outputmode="numeric" name="gpio" min="0" max="254" step="1">
+                  <input type="hidden" name="gpio">
                 </label>
 
                 <label>
@@ -216,7 +220,7 @@
 
                 <div>
                   <label>
-                    <input type="checkbox" name="filtering" value="true">
+                    <input type="checkbox" role="switch" name="filtering" value="true">
                     <span data-i18n>sensors.filtering.enabled.title</span>
                     <br />
                     <small data-i18n>sensors.filtering.enabled.note</small>
@@ -224,7 +228,7 @@
   
                   <label>
                     <span data-i18n>sensors.filtering.factor.title</span>
-                    <input type="number" inputmode="decimal" name="filteringFactor" min="0.01" max="1" step="0.01">
+                    <input type="number" inputmode="decimal" name="filtering_factor" min="0.01" max="1" step="0.01">
                     <small data-i18n>sensors.filtering.factor.note</small>
                   </label>
                 </div>
@@ -241,8 +245,8 @@
     <footer class="container">
       <small>
         <b>OTGateway by umdu</b>
-        • <a href="https://github.com/umduru/OTGateway/blob/master/LICENSE" target="_blank" class="secondary" data-i18n>nav.license</a>
-        • <a href="https://github.com/umduru/OTGateway/" target="_blank" class="secondary" data-i18n>nav.source</a>
+        • <a href="https://github.com/umduru/OTGateway/blob/umdu_ot/LICENSE" target="_blank" class="secondary" data-i18n>nav.license</a>
+        • <a href="https://github.com/umduru/OTGateway/tree/umdu_ot" target="_blank" class="secondary" data-i18n>nav.source</a>
         • <a href="https://docs.umdu.ru/" target="_blank" class="secondary" data-i18n>nav.help</a>
         • <a href="https://github.com/umduru/OTGateway/releases" target="_blank" class="secondary" data-i18n>nav.releases</a>
         • <a href="https://github.com/Laxilef/OTGateway/tree/master" target="_blank" class="secondary">based on Laxilef</a>
@@ -322,7 +326,7 @@
             sensorNode.dataset.id = sensorId;
             setValue(".id", sensorId, sensorNode);
             setValue(".pos", parseInt(sensorId) + 1, sensorNode);
-            setValue(".name", sensorDisplayName(sData.name, sData.purpose), sensorNode);
+            setTextValue(".name", sensorDisplayName(sData.name, sData.purpose), sensorNode);
             
             container.appendChild(sensorNode);
             container.appendChild(document.createElement("hr"));
@@ -340,14 +344,14 @@
               setInputValue("[name='offset']", data.offset, {}, sensorForm);
               setInputValue("[name='factor']", data.factor, {}, sensorForm);
               setCheckboxValue("[name='filtering']", data.filtering, sensorForm);
-              setInputValue("[name='filteringFactor']", data.filteringFactor, {}, sensorForm);
+              setInputValue("[name='filtering_factor']", data.filtering_factor, {}, sensorForm);
               syncLegacyTypeOption(sensorType);
 
               setTimeout(() => {
                 sensorType.dispatchEvent(new Event("change"));
               }, 10);
 
-              setValue(".name", sensorDisplayName(data.name, data.purpose), sensorNode);
+              setTextValue(".name", sensorDisplayName(data.name, data.purpose), sensorNode);
               setBusy(".form-busy", "form", false, sensorNode);
             };
 
@@ -357,7 +361,10 @@
               syncDallasWireHint(sensorId, event.target.value, sensorWireHint);
               const gpio = sensorForm.querySelector("[name='gpio']");
               const address = sensorForm.querySelector("[name='address']");
-              const parentGpio = gpio.parentElement;
+              // Restoring an OT-only backup may leave the pin unset until Dallas is selected.
+              if (['51', '53', '54'].includes(event.target.value) && !gpio.value && Number(sensorId) < 2) {
+                gpio.value = Number(sensorId) === 0 ? 5 : 4;
+              }
               const parentAddress = address.parentElement;
 
               switch(parseInt(event.target.value)) {
@@ -377,21 +384,18 @@
               switch(parseInt(event.target.value)) {
                 // dallas
                 case 51:
-                  parentGpio.classList.add("hidden");
                   parentAddress.classList.remove("hidden");
                   address.setAttribute("pattern", "([A-Fa-f0-9]{2}:){7}[A-Fa-f0-9]{2}");
                   break;
 
-                // ble
+                // Bluetooth
                 case 52:
-                  parentGpio.classList.add("hidden");
                   parentAddress.classList.remove("hidden");
                   address.setAttribute("pattern", "([A-Fa-f0-9]{2}:){5}[A-Fa-f0-9]{2}");
                   break;
 
                 // other
                 default:
-                  parentGpio.classList.add("hidden");
                   parentAddress.classList.add("hidden");
                   address.removeAttribute("pattern");
                   break;
@@ -422,7 +426,7 @@
               }
             });
             
-            setupForm(`.sensor[data-id='${sensorId}'] form`, fillData, ['address']);
+            setupForm(`.sensor[data-id='${sensorId}'] form`, fillData, ['name', 'address']);
           }
 
         } catch (error) {

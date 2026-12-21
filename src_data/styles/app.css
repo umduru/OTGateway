@@ -652,15 +652,39 @@ button.failed {
   border-color: var(--pico-form-element-invalid-border-color);
 }
 
+#scan-dialog header {
+  margin-bottom: 0.25rem;
+}
+
+#scan-dialog thead {
+  position: sticky;
+  top: calc(-1 * var(--pico-block-spacing-vertical));
+  z-index: 1;
+}
+
 tr.network:hover {
   --pico-background-color: var(--pico-primary-focus);
   cursor: pointer;
+}
+
+tr.network button {
+  all: unset;
+  outline: revert;
+  overflow-wrap: anywhere;
+}
+
+tr.network .bssid {
+  font-style: italic;
 }
 
 .primary {
   border: 0.25rem solid var(--pico-form-element-invalid-border-color);
   padding: 1rem;
   margin-bottom: 1rem;
+}
+
+.tAction {
+  touch-action: none;
 }
 
 .thermostat {

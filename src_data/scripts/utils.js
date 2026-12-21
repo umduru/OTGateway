@@ -111,10 +111,6 @@ const setupForm = (formSelector, onResultCallback = null, noCastItems = []) => {
           }
         } catch (err) {}
 
-        if (!errorText && response.status == 409) {
-          errorText = i18n('settings.validation.modeConflict');
-        }
-
         throw new Error(errorText || 'Response not valid');
       }
 
@@ -131,443 +127,6 @@ const setupForm = (formSelector, onResultCallback = null, noCastItems = []) => {
     }
   });
 }
-
-const setupNetworkScanForm = (formSelector, tableSelector) => {
-  const form = document.querySelector(formSelector);
-  if (!form) {
-    console.error("form not found");
-    return;
-  }
-
-  const url = form.action;
-  let button = form.querySelector('button[type="submit"]');
-  let defaultText;
-
-  const onSubmitFn = async (event) => {
-    if (event) {
-      event.preventDefault();
-    }
-
-    if (button) {
-      defaultText = button.innerHTML;
-      button.innerHTML = i18n('button.wait');
-      button.setAttribute('disabled', true);
-      button.setAttribute('aria-busy', true);
-    }
-
-    let table = document.querySelector(tableSelector);
-    if (!table) {
-      console.error("table not found");
-      return;
-    }
-
-    const onSuccess = async (response) => {
-      let result = await response.json();
-      console.log('networks: ', result);
-
-      let tbody = table.querySelector('tbody');
-      if (!tbody) {
-        tbody = table.createTBody();
-      }
-
-      while (tbody.rows.length > 0) {
-        tbody.rows[0].remove();
-      }
-
-      for (let i = 0; i < result.length; i++) {
-        let row = tbody.insertRow(-1);
-        row.classList.add("network");
-        row.dataset.ssid = result[i].hidden ? '' : result[i].ssid;
-        row.insertCell().textContent = `#${i + 1}`;
-
-        const nameCell = row.insertCell();
-        nameCell.innerHTML = result[i].hidden ? `<i>${result[i].bssid}</i>` : result[i].ssid;
-        nameCell.onclick = (event) => {
-          const input = document.querySelector("[name='sta[ssid]']");
-          const ssid = event.target.parentNode.dataset.ssid;
-          if (!input || !ssid) {
-            return;
-          }
-
-          input.value = ssid;
-          input.focus();
-        };
-
-        // info cell
-        let infoCell = row.insertCell();
-
-        // signal quality
-        let signalQualityIcon = document.createElement("i");
-        if (result[i].signalQuality > 80) {
-          signalQualityIcon.classList.add('icons-wifi-strength-4');
-        } else if (result[i].signalQuality > 60) {
-          signalQualityIcon.classList.add('icons-wifi-strength-3');
-        } else if (result[i].signalQuality > 40) {
-          signalQualityIcon.classList.add('icons-wifi-strength-2');
-        } else if (result[i].signalQuality > 20) {
-          signalQualityIcon.classList.add('icons-wifi-strength-1');
-        } else {
-          signalQualityIcon.classList.add('icons-wifi-strength-0');
-        }
-        
-        let signalQualityContainer = document.createElement("span");
-        signalQualityContainer.dataset.tooltip = `${result[i].signalQuality}%`;
-        signalQualityContainer.appendChild(signalQualityIcon);
-        infoCell.appendChild(signalQualityContainer);
-
-        // auth
-        const authList = {
-          0: "Open",
-          1: "WEP",
-          2: "WPA",
-          3: "WPA2",
-          4: "WPA/WPA2",
-          5: "WPA/WPA2 Enterprise",
-          6: "WPA3",
-          7: "WPA2/WPA3",
-          8: "WAPI",
-          9: "OWE",
-          10: "WPA3 Enterprise"
-        };
-        let authIcon = document.createElement("i");
-
-        if (result[i].auth == 0) {
-          authIcon.classList.add('icons-unlocked');
-        } else {
-          authIcon.classList.add('icons-locked');
-        }
-
-        let authContainer = document.createElement("span");
-        authContainer.dataset.tooltip = (result[i].auth in authList) ? authList[result[i].auth] : "unknown";
-        authContainer.appendChild(authIcon);
-        infoCell.appendChild(authContainer);
-      }
-
-      if (button) {
-        button.innerHTML = defaultText;
-        button.removeAttribute('disabled');
-        button.removeAttribute('aria-busy');
-      }
-    };
-
-    const onFailed = async (response) => {
-      table.classList.remove('hidden');
-
-      if (button) {
-        button.innerHTML = defaultText;
-        button.removeAttribute('disabled');
-        button.removeAttribute('aria-busy');
-      }
-    };
-
-    let attempts = 6;
-    let attemptFn = async () => {
-      attempts--;
-
-      try {
-        let response = await fetch(url, {
-          cache: "no-cache",
-          credentials: "include"
-        });
-
-        if (response.status == 200) {
-          await onSuccess(response);
-
-        } else if (attempts <= 0) {
-          await onFailed(response);
-
-        } else {
-          setTimeout(attemptFn, 5000);
-        }
-
-      } catch (err) {
-        if (attempts <= 0) {
-          onFailed(err);
-
-        } else {
-          setTimeout(attemptFn, 10000);
-        }
-      }
-    };
-    attemptFn();
-  };
-
-  form.addEventListener('submit', onSubmitFn);
-  onSubmitFn();
-}
-
-const setupRestoreBackupForm = (formSelector) => {
-  const form = document.querySelector(formSelector);
-  if (!form) {
-    return;
-  }
-
-  const url = form.action;
-  let button = form.querySelector('button[type="submit"]');
-  let defaultText;
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    if (button) {
-      defaultText = button.textContent;
-      button.textContent = i18n('button.wait');
-      button.setAttribute('disabled', true);
-      button.setAttribute('aria-busy', true);
-    }
-
-    const onSuccess = () => {
-      if (button) {
-        button.textContent = i18n('button.restored');
-        button.classList.add('success');
-        button.removeAttribute('aria-busy');
-
-        setTimeout(() => {
-          button.removeAttribute('disabled');
-          button.classList.remove('success', 'failed');
-          button.textContent = defaultText;
-        }, 5000);
-      }
-    };
-
-    const onFailed = () => {
-      if (button) {
-        button.textContent = i18n('button.error');
-        button.classList.add('failed');
-        button.removeAttribute('aria-busy');
-
-        setTimeout(() => {
-          button.removeAttribute('disabled');
-          button.classList.remove('success', 'failed');
-          button.textContent = defaultText;
-        }, 5000);
-      }
-    };
-
-    const files = form.querySelector('#restore-file').files;
-    if (files.length <= 0) {
-      onFailed(false);
-      return;
-    }
-
-    let reader = new FileReader();
-    reader.readAsText(files[0]);
-    reader.onload = async (event) => {
-      try {
-        const data = JSON.parse(event.target.result);
-        console.log("Backup: ", data);
-
-        if (data.settings != undefined) {
-          let response = await fetch(url, {
-            method: "POST",
-            cache: "no-cache",
-            credentials: "include",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({"settings": data.settings})
-          });
-
-          if (!response.ok) {
-            onFailed();
-            return;
-          }
-        }
-
-        if (data.sensors != undefined) {
-          for (const sensorId in data.sensors) {
-            const payload = {
-              "sensors": {}
-            };
-            payload["sensors"][sensorId] = data.sensors[sensorId];
-
-            const response = await fetch(url, {
-              method: "POST",
-              cache: "no-cache",
-              credentials: "include",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify(payload)
-            });
-
-            if (!response.ok) {
-              onFailed();
-              return;
-            }
-          }
-        }
-
-        if (data.network != undefined) {
-          let response = await fetch(url, {
-            method: "POST",
-            cache: "no-cache",
-            credentials: "include",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({"network": data.network})
-          });
-
-          if (!response.ok) {
-            onFailed();
-            return;
-          }
-        }
-
-        onSuccess();
-
-      } catch (err) {
-        onFailed();
-      }
-    };
-    reader.onerror = () => {
-      console.log(reader.error);
-    };
-  });
-}
-
-const setupUpgradeForm = (formSelector) => {
-  const form = document.querySelector(formSelector);
-  if (!form) {
-    return;
-  }
-
-  const url = form.action;
-  let button = form.querySelector('button[type="submit"]');
-  let defaultText;
-
-  const statusToText = (status) => {
-    switch (status) {
-      case 0:
-        return "None";
-      case 1:
-        return "No file";
-      case 2:
-        return "Success";
-      case 3:
-        return "Prohibited";
-      case 4:
-        return "Aborted";
-      case 5:
-        return "Error on start";
-      case 6:
-        return "Error on write";
-      case 7:
-        return "Error on finish";
-      default:
-        return "Unknown";
-    }
-  };
-
-  const onResult = async (response) => {
-    if (!response) {
-      return;
-    }
-
-    const result = await response.json();
-
-    let resItem = form.querySelector('.upgrade-firmware-result');
-    if (resItem && result.firmware.status > 1) {
-      resItem.textContent = statusToText(result.firmware.status);
-      resItem.classList.remove('hidden');
-
-      if (result.firmware.status == 2) {
-        resItem.classList.remove('failed');
-        resItem.classList.add('success');
-      } else {
-        resItem.classList.remove('success');
-        resItem.classList.add('failed');
-
-        if (result.firmware.error != "") {
-          resItem.textContent += `: ${result.firmware.error}`;
-        }
-      }
-    }
-
-    resItem = form.querySelector('.upgrade-filesystem-result');
-    if (resItem && result.filesystem.status > 1) {
-      resItem.textContent = statusToText(result.filesystem.status);
-      resItem.classList.remove('hidden');
-
-      if (result.filesystem.status == 2) {
-        resItem.classList.remove('failed');
-        resItem.classList.add('success');
-      } else {
-        resItem.classList.remove('success');
-        resItem.classList.add('failed');
-
-        if (result.filesystem.error != "") {
-          resItem.textContent += `: ${result.filesystem.error}`;
-        }
-      }
-    }
-  };
-
-  const onSuccess = (response) => {
-    onResult(response);
-
-    if (button) {
-      button.textContent = defaultText;
-      button.removeAttribute('aria-busy');
-
-      setTimeout(() => {
-        button.removeAttribute('disabled');
-        button.classList.remove('success', 'failed');
-        button.textContent = defaultText;
-      }, 5000);
-    }
-  };
-
-  const onFailed = (response) => {
-    if (button) {
-      button.textContent = i18n('button.error');
-      button.classList.add('failed');
-      button.removeAttribute('aria-busy');
-
-      setTimeout(() => {
-        button.removeAttribute('disabled');
-        button.classList.remove('success', 'failed');
-        button.textContent = defaultText;
-      }, 5000);
-    }
-  };
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    hide('.upgrade-firmware-result');
-    hide('.upgrade-filesystem-result');
-
-    if (button) {
-      defaultText = button.textContent;
-      button.textContent = i18n('button.uploading');
-      button.setAttribute('disabled', true);
-      button.setAttribute('aria-busy', true);
-    }
-
-    try {
-      let fd = new FormData(form);
-      let response = await fetch(url, {
-        method: "POST",
-        cache: "no-cache",
-        credentials: "include",
-        body: fd
-      });
-
-      if (response.status >= 200 && response.status < 500) {
-        onSuccess(response);
-
-      } else {
-        onFailed(response);
-      }
-
-    } catch (err) {
-      onFailed(false);
-    }
-  });
-}
-
 
 const setBusy = (busySelector, contentSelector, value, parent = undefined) => {
   if (!value) {
@@ -603,7 +162,7 @@ const setStatus = (selector, state, color = undefined, parent = undefined) => {
     return;
   }
 
-  item.classList.forEach(cName => {
+  [...item.classList].forEach(cName => {
     if (cName.indexOf("icons-") === 0) {
       item.classList.remove(cName);
     }
@@ -637,6 +196,21 @@ const setValue = (selector, value, parent = undefined) => {
 
   for (let item of items) {
     item.innerHTML = value;
+  }
+}
+
+const setTextValue = (selector, value, parent = undefined) => {
+  if (parent === undefined) {
+    parent = document;
+  }
+
+  let items = parent.querySelectorAll(selector);
+  if (!items.length) {
+    return;
+  }
+
+  for (let item of items) {
+    item.textContent = value;
   }
 }
 
@@ -799,8 +373,8 @@ const pressureUnit = (unitSystem) => {
 
 const volumeUnit = (unitSystem) => {
   return unit2str(unitSystem, {
-    0: "L",
-    1: "gal"
+    0: i18n('units.liter'),
+    1: i18n('units.gallon')
   });
 }
 
@@ -814,13 +388,13 @@ const purposeUnit = (purpose, unitSystem) => {
     3:    tUnit,
     4:    tUnit,
     5:    tUnit,
-    6:    `${volumeUnit(unitSystem)}/${i18n('time.min')}`,
+    6:    `${volumeUnit(unitSystem)}/${i18n('units.min')}`,
     7:    tUnit,
     8:    "%",
     248:  "%",
-    249:  i18n('kw'),
-    250:  "RPM",
-    251:  "ppm",
+    249:  i18n('units.kw'),
+    250:  i18n('units.rpm'),
+    251:  i18n('units.ppm'),
     252:  pressureUnit(unitSystem),
     253:  "%",
     254:  tUnit

@@ -48,6 +48,7 @@
                 <li><a href="/sensors.html" data-i18n>sensors.name</a></li>
                 <li><a href="/upgrade.html" data-i18n>upgrade.name</a></li>
                 <li><a href="/network.html" data-i18n>network.name</a></li>
+                <li><a href="/logs.html" data-i18n>logs.name</a></li>
               </ul>
             </details>
           </li>
@@ -78,6 +79,7 @@
           <li><a href="/sensors.html" role="button" class="nav-action" data-i18n>sensors.name</a></li>
           <li><a href="/upgrade.html" role="button" class="nav-action" data-i18n>upgrade.name</a></li>
           <li><a href="/network.html" role="button" class="nav-action" data-i18n>network.name</a></li>
+          <li><a href="/logs.html" role="button" class="nav-action" data-i18n>logs.name</a></li>
         </ul>
       </nav>
     </header>
@@ -98,7 +100,7 @@
                 <div class="thermostat-header" data-i18n>dashboard.thermostat.heating</div>
                 <div class="thermostat-temp">
                   <div class="thermostat-temp-target"><span class="targetTemp"></span> <span class="tempUnit"></span></div>
-                  <div class="thermostat-temp-current"><span data-i18n>dashboard.thermostat.temp.current</span>: <span id="tHeatCurrentTemp"></span> <span class="tempUnit"></span></div>
+                  <div class="thermostat-temp-current"><span data-i18n>dashboard.thermostat.currentTemp</span>: <span id="tHeatCurrentTemp"></span> <span class="tempUnit"></span></div>
                 </div>
                 <div class="thermostat-minus">
                   <button class="tAction outline" data-action="decrement"><i class="icons-down"></i></button>
@@ -108,10 +110,10 @@
                 </div>
                 <div class="thermostat-control">
                   <input type="checkbox" role="switch" id="tHeatEnabled" value="true">
-                  <label htmlFor="tHeatEnabled" data-i18n>dashboard.thermostat.enable</label>
+                  <label for="tHeatEnabled" data-i18n>dashboard.thermostat.enable</label>
 
                   <input type="checkbox" role="switch" id="tHeatTurbo" value="true">
-                  <label htmlFor="tHeatTurbo" data-i18n>dashboard.thermostat.turbo</label>
+                  <label for="tHeatTurbo" data-i18n>dashboard.thermostat.turbo</label>
                 </div>
               </div>
 
@@ -119,7 +121,7 @@
                 <div class="thermostat-header" data-i18n>dashboard.thermostat.dhw</div>
                 <div class="thermostat-temp">
                   <div class="thermostat-temp-target"><span class="targetTemp"></span> <span class="tempUnit"></span></div>
-                  <div class="thermostat-temp-current"><span data-i18n>dashboard.thermostat.temp.current</span>: <span id="tDhwCurrentTemp"></span> <span class="tempUnit"></span></div>
+                  <div class="thermostat-temp-current"><span data-i18n>dashboard.thermostat.currentTemp</span>: <span id="tDhwCurrentTemp"></span> <span class="tempUnit"></span></div>
                 </div>
                 <div class="thermostat-minus">
                   <button class="tAction outline" data-action="decrement"><i class="icons-down"></i></button>
@@ -129,7 +131,7 @@
                 </div>
                 <div class="thermostat-control">
                   <input type="checkbox" role="switch" id="tDhwEnabled" value="true">
-                  <label htmlFor="tDhwEnabled" data-i18n>dashboard.thermostat.enable</label>
+                  <label for="tDhwEnabled" data-i18n>dashboard.thermostat.enable</label>
                 </div>
               </div>
 
@@ -137,7 +139,7 @@
                 <div class="thermostat-header" data-i18n>dashboard.thermostat.bypassRelay</div>
                 <div class="thermostat-control">
                   <input type="checkbox" role="switch" id="tBypassEnabled" value="true">
-                  <label htmlFor="tBypassEnabled" data-i18n>dashboard.thermostat.enable</label>
+                  <label for="tBypassEnabled" data-i18n>dashboard.thermostat.enable</label>
                 </div>
               </div>
 
@@ -145,7 +147,7 @@
                 <div class="thermostat-header" data-i18n>dashboard.thermostat.dryContact</div>
                 <div class="thermostat-control">
                   <input type="checkbox" role="switch" id="tDryContactEnabled" value="true">
-                  <label htmlFor="tDryContactEnabled" data-i18n>dashboard.thermostat.enable</label>
+                  <label for="tDryContactEnabled" data-i18n>dashboard.thermostat.enable</label>
                 </div>
               </div>
             </div>
@@ -275,6 +277,10 @@
                   <td><i class="mHeatOverheat"></i></td>
                 </tr>
                 <tr>
+                  <th scope="row" data-i18n>dashboard.states.mHeatFreezing</th>
+                  <td><i class="mHeatFreezing"></i></td>
+                </tr>
+                <tr>
                   <th scope="row" data-i18n>dashboard.states.sHeatActive</th>
                   <td><i class="sHeatActive"></i></td>
                 </tr>
@@ -373,8 +379,8 @@
     <footer class="container">
       <small>
         <b>OTGateway by umdu</b>
-        • <a href="https://github.com/umduru/OTGateway/blob/master/LICENSE" target="_blank" class="secondary" data-i18n>nav.license</a>
-        • <a href="https://github.com/umduru/OTGateway/" target="_blank" class="secondary" data-i18n>nav.source</a>
+        • <a href="https://github.com/umduru/OTGateway/blob/umdu_ot/LICENSE" target="_blank" class="secondary" data-i18n>nav.license</a>
+        • <a href="https://github.com/umduru/OTGateway/tree/umdu_ot" target="_blank" class="secondary" data-i18n>nav.source</a>
         • <a href="https://docs.umdu.ru/" target="_blank" class="secondary" data-i18n>nav.help</a>
         • <a href="https://github.com/umduru/OTGateway/releases" target="_blank" class="secondary" data-i18n>nav.releases</a>
         • <a href="https://github.com/Laxilef/OTGateway/tree/master" target="_blank" class="secondary">based on Laxilef</a>
@@ -385,29 +391,17 @@
     <script>
       let modifiedTime = null;
       let prevSettings;
-      let prevVars;
       let newSettings = {
         heating: {
-          enable: false,
+          enabled: false,
           turbo: false,
           target: 0
         },
         dhw: {
-          enable: false,
+          enabled: false,
           target: 0
         }
       };
-      let newVars = {
-        bypassRelay: {
-          enabled: true
-        },
-        dryContact: {
-          enabled: false
-        }
-      };
-      let bypassRelaySyncing = false;
-      let dryContactSyncing = false;
-
       const getDryContactSourceLabel = (source) => {
         const normalized = source || 'manual';
         const i18nKey = `dashboard.states.dryContactSource.${normalized}`;
@@ -419,161 +413,158 @@
         const lang = new Lang(document.getElementById('lang'), 'ru');
         await lang.build();
 
-        let actionTimer = null;
-        let actionLongPress = false;
+        let activePress = null;
+        const stopPress = () => {
+          if (!activePress) {
+            return;
+          }
+
+          const press = activePress;
+          activePress = null;
+          clearInterval(press.timer);
+          if (press.button.hasPointerCapture(press.pointerId)) {
+            press.button.releasePointerCapture(press.pointerId);
+          }
+        };
+
         document.querySelectorAll('.tAction').forEach((item) => {
           const action = item.dataset.action;
           const tContainer = item.parentNode.parentNode;
+          const changeTarget = (step, minTemp, maxTemp) => {
+            const purpose = tContainer.dataset.purpose;
+            let value = 0;
+            if (action == 'increment') {
+              value = step;
 
-          for (const eName of ['pointerup', 'pointercancel']) {
-            item.addEventListener(eName, (event) => {
-              clearInterval(actionTimer);
+            } else if (action == 'decrement') {
+              value = -(step);
+            }
 
-              const purpose = tContainer.dataset.purpose;
-              const minTemp = parseFloat(tContainer.dataset.min);
-              const maxTemp = parseFloat(tContainer.dataset.max);
-              const step = parseFloat(tContainer.dataset.step);
-              const bigStep = parseFloat(tContainer.dataset.bigStep);
+            const newValue = parseFloat(constrain(newSettings[purpose].target + value, minTemp, maxTemp).toFixed(2));
+            if (newSettings[purpose].target != newValue) {
+              newSettings[purpose].target = newValue;
+              modifiedTime = Date.now();
 
-              if (!actionLongPress && prevSettings) {
-                let value = 0;
-                if (action == 'increment') {
-                  value = step;
-
-                } else if (action == 'decrement') {
-                  value = -(step);
-                }
-
-                newSettings[purpose].target = parseFloat(constrain(newSettings[purpose].target + value, minTemp, maxTemp).toFixed(2));
-                modifiedTime = Date.now();
-                setValue('.targetTemp', newSettings[purpose].target, tContainer);
-              }
-            });
-          }
+              setValue('.targetTemp', newValue, tContainer);
+              tContainer.querySelector('.thermostat-header').setAttribute("aria-busy", "true");
+            }
+          };
 
           item.addEventListener('pointerdown', (event) => {
-            if (!prevSettings) {
+            if (!prevSettings || activePress || event.button !== 0) {
               return;
             }
 
-            const purpose = tContainer.dataset.purpose;
             const minTemp = parseFloat(tContainer.dataset.min);
             const maxTemp = parseFloat(tContainer.dataset.max);
-            const step = parseFloat(tContainer.dataset.step);
             const bigStep = parseFloat(tContainer.dataset.bigStep);
-
-            actionLongPress = false;
-            actionTimer = setInterval(() => {
-              if (!actionLongPress) {
-                actionLongPress = true;
-              }
-
-              let value = 0;
-              if (action == 'increment') {
-                value = bigStep;
-
-              } else if (action == 'decrement') {
-                value = -(bigStep);
-              }
-
-              newSettings[purpose].target = parseFloat(constrain(newSettings[purpose].target + value, minTemp, maxTemp).toFixed(2));
-              modifiedTime = Date.now();
-
-              setValue('.targetTemp', newSettings[purpose].target, tContainer);
+            const press = {button: item, pointerId: event.pointerId, timer: null, longPress: false};
+            activePress = press;
+            item.setPointerCapture(event.pointerId);
+            press.timer = setInterval(() => {
+              press.longPress = true;
+              changeTarget(bigStep, minTemp, maxTemp);
             }, 500);
           });
+
+          item.addEventListener('pointerup', (event) => {
+            if (!activePress || activePress.button !== item || activePress.pointerId !== event.pointerId) {
+              return;
+            }
+
+            const longPress = activePress.longPress;
+            stopPress();
+            if (!longPress) {
+              changeTarget(
+                parseFloat(tContainer.dataset.step),
+                parseFloat(tContainer.dataset.min), parseFloat(tContainer.dataset.max)
+              );
+            }
+          });
+
+          for (const eName of ['pointercancel', 'lostpointercapture']) {
+            item.addEventListener(eName, (event) => {
+              if (activePress && activePress.button === item && activePress.pointerId === event.pointerId) {
+                stopPress();
+              }
+            });
+          }
+        });
+
+        window.addEventListener('blur', stopPress);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            stopPress();
+          }
         });
 
         document.querySelector('#tHeatEnabled').addEventListener('change', (event) => {
+          if (newSettings.heating.enabled == event.currentTarget.checked) {
+            return;
+          }
+
           modifiedTime = Date.now();
           newSettings.heating.enabled = event.currentTarget.checked;
+          document.querySelector('.tHeat .thermostat-header').setAttribute("aria-busy", "true");
         });
 
         document.querySelector('#tHeatTurbo').addEventListener('change', (event) => {
+          if (newSettings.heating.turbo == event.currentTarget.checked) {
+            return;
+          }
+
           modifiedTime = Date.now();
           newSettings.heating.turbo = event.currentTarget.checked;
+          document.querySelector('.tHeat .thermostat-header').setAttribute("aria-busy", "true");
         });
 
         document.querySelector('#tDhwEnabled').addEventListener('change', (event) => {
+          if (newSettings.dhw.enabled == event.currentTarget.checked) {
+            return;
+          }
+
           modifiedTime = Date.now();
           newSettings.dhw.enabled = event.currentTarget.checked;
+          document.querySelector('.tDhw .thermostat-header').setAttribute("aria-busy", "true");
         });
 
-        document.querySelector('#tBypassEnabled').addEventListener('change', async (event) => {
-          if (bypassRelaySyncing) {
-            return;
-          }
-
-          const enabled = event.currentTarget.checked;
-          newVars.bypassRelay.enabled = enabled;
-
-          try {
-            const response = await fetch("/api/vars", {
-              method: "POST",
-              cache: "no-cache",
-              credentials: "include",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                bypassRelay: {
-                  enabled
-                }
-              })
-            });
-
-            if (!response.ok) {
-              throw new Error('Response not valid');
+        const bindRelay = (selector, key) => {
+          const input = document.querySelector(selector);
+          input.addEventListener('change', async () => {
+            if (input.disabled) {
+              return;
             }
 
-            if (prevVars && prevVars.master && prevVars.master.bypassRelay) {
-              prevVars.master.bypassRelay.enabled = enabled;
+            const enabled = input.checked;
+            input.disabled = true;
+            input.setAttribute('aria-busy', 'true');
+            try {
+              const response = await fetch('/api/vars', {
+                method: 'POST',
+                cache: 'no-cache',
+                credentials: 'include',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({[key]: {enabled}})
+              });
+              if (!response.ok) {
+                throw new Error('Relay command rejected');
+              }
+
+              const relay = (await response.json()).master[key];
+              input.checked = relay.enabled;
+              input.disabled = !relay.supported || relay.manualControl === false;
+
+            } catch (error) {
+              input.checked = !enabled;
+              console.error(error);
+
+            } finally {
+              input.removeAttribute('aria-busy');
             }
-
-          } catch (error) {
-            console.log(error);
-          }
-        });
-
-        document.querySelector('#tDryContactEnabled').addEventListener('change', async (event) => {
-          if (dryContactSyncing) {
-            return;
-          }
-
-          if (event.currentTarget.disabled) {
-            return;
-          }
-
-          const enabled = event.currentTarget.checked;
-          newVars.dryContact.enabled = enabled;
-
-          try {
-            const response = await fetch("/api/vars", {
-              method: "POST",
-              cache: "no-cache",
-              credentials: "include",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                dryContact: {
-                  enabled
-                }
-              })
-            });
-
-            if (!response.ok) {
-              throw new Error('Response not valid');
-            }
-
-            if (prevVars && prevVars.master && prevVars.master.dryContact) {
-              prevVars.master.dryContact.enabled = enabled;
-            }
-
-          } catch (error) {
-            console.log(error);
-          }
-        });
+          });
+        };
+        bindRelay('#tBypassEnabled', 'bypassRelay');
+        bindRelay('#tDryContactEnabled', 'dryContact');
 
         document.querySelector('.notify-fault .reset').addEventListener('click', async (event) => {
           const resetBtn = document.querySelector(".notify-fault .reset");
@@ -590,7 +581,7 @@
             },
             body: JSON.stringify({
               "actions": {
-                "resetFault": true
+                "reset_fault": true
               }
             })
           });
@@ -617,7 +608,7 @@
             },
             body: JSON.stringify({
               "actions": {
-                "resetDiagnostic": true
+                "reset_diagnostic": true
               }
             })
           });
@@ -628,6 +619,27 @@
             }
           }, 10000);
         });
+
+        const requestSettingsSection = async (section, values = null) => {
+          const parameters = {
+            method: "GET",
+            cache: "no-cache",
+            credentials: "include"
+          };
+
+          if (values !== null) {
+            parameters.method = "POST";
+            parameters.headers = {"Content-Type": "application/json"};
+            parameters.body = JSON.stringify(values);
+          }
+
+          const response = await fetch(`/api/settings/${section}`, parameters);
+          if (!response.ok) {
+            throw new Error('Response not valid');
+          }
+
+          return response.json();
+        };
 
         setTimeout(async function onLoadPage() {
           let unitSystem = null;
@@ -643,59 +655,55 @@
 
           // settings
           try {
-            let modified = prevSettings && (
-              (prevSettings.heating.enabled != newSettings.heating.enabled)
-              || (prevSettings.heating.turbo != newSettings.heating.turbo)
-              || (prevSettings.heating.target != newSettings.heating.target)
-              || (prevSettings.opentherm.options.dhwSupport && prevSettings.dhw.enabled != newSettings.dhw.enabled)
-              || (prevSettings.opentherm.options.dhwSupport && prevSettings.dhw.target != newSettings.dhw.target)
+            const heatingSettings = {...newSettings.heating};
+            const dhwSettings = {...newSettings.dhw};
+            const heatingModified = prevSettings && (
+              (prevSettings.heating.enabled != heatingSettings.enabled)
+              || (prevSettings.heating.turbo != heatingSettings.turbo)
+              || (prevSettings.heating.target != heatingSettings.target)
+            );
+            const dhwModified = prevSettings && prevSettings.opentherm.options.dhw_support && (
+              (prevSettings.dhw.enabled != dhwSettings.enabled)
+              || (prevSettings.dhw.target != dhwSettings.target)
             );
 
-            if (modified) {
-              console.log(newSettings);
-            }
-
-            let parameters = {
-              method: "GET",
-              cache: "no-cache",
-              credentials: "include"
-            };
-
-            if (modified) {
-              parameters.method = "POST";
-              parameters.body = JSON.stringify(newSettings);
-            }
-
-            const response = await fetch("/api/settings", parameters);
-            if (!response.ok) {
-              throw new Error('Response not valid');
-            }
-
-            const result = await response.json();
+            const system = await requestSettingsSection('system');
+            const opentherm = await requestSettingsSection('opentherm');
+            const heating = await requestSettingsSection('heating', heatingModified ? heatingSettings : null);
+            const dhw = await requestSettingsSection('dhw', dhwModified ? dhwSettings : null);
+            const result = {system, opentherm, heating, dhw};
             prevSettings = result;
-            unitSystem = result.system.unitSystem;
-            newSettings.heating.enabled = result.heating.enabled;
-            newSettings.heating.turbo = result.heating.turbo;
-            newSettings.heating.target = result.heating.target;
-            newSettings.dhw.enabled = result.dhw.enabled;
-            newSettings.dhw.target = result.dhw.target;
+            unitSystem = result.system.unit_system;
 
-            if (result.opentherm.options.dhwSupport) {
+            if (result.opentherm.options.dhw_support) {
               show('.tDhw');
             } else {
               hide('.tDhw');
             }
 
-            setCheckboxValue('#tHeatEnabled', result.heating.enabled);
-            setCheckboxValue('#tHeatTurbo', result.heating.turbo);
-            setValue('.tHeat .targetTemp', result.heating.target);
-
-            setCheckboxValue('#tDhwEnabled', result.dhw.enabled);
-            setValue('.tDhw .targetTemp', result.dhw.target);
-
             setValue('.tempUnit', temperatureUnit(unitSystem));
             setValue('.pressureUnit', pressureUnit(unitSystem));
             setValue('.volumeUnit', volumeUnit(unitSystem));
+
+            // An edit made while these requests were in flight is still waiting to be sent.
+            if (modifiedTime === null) {
+              newSettings.heating.enabled = result.heating.enabled;
+              newSettings.heating.turbo = result.heating.turbo;
+              newSettings.heating.target = result.heating.target;
+              newSettings.dhw.enabled = result.dhw.enabled;
+              newSettings.dhw.target = result.dhw.target;
+
+              setCheckboxValue('#tHeatEnabled', result.heating.enabled);
+              setCheckboxValue('#tHeatTurbo', result.heating.turbo);
+              setValue('.tHeat .targetTemp', result.heating.target);
+
+              setCheckboxValue('#tDhwEnabled', result.dhw.enabled);
+              setValue('.tDhw .targetTemp', result.dhw.target);
+
+              document.querySelectorAll('.thermostat-header').forEach((item) => {
+                item.setAttribute("aria-busy", "false");
+              });
+            }
 
           } catch (error) {
             console.log(error);
@@ -703,25 +711,6 @@
 
           // vars
           try {
-            let modifiedVars = prevVars
-              && prevVars.master
-              && (
-                (prevVars.master.bypassRelay && prevVars.master.bypassRelay.enabled != newVars.bypassRelay.enabled)
-                || (prevVars.master.dryContact && prevVars.master.dryContact.enabled != newVars.dryContact.enabled)
-              );
-
-            if (modifiedVars) {
-              await fetch("/api/vars", {
-                method: "POST",
-                cache: "no-cache",
-                credentials: "include",
-                headers: {
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify(newVars)
-              });
-            }
-
             const response = await fetch("/api/vars", {
               cache: "no-cache",
               credentials: "include"
@@ -732,23 +721,22 @@
             }
 
             const result = await response.json();
-            prevVars = result;
 
             // Graph
-            setValue('#tHeatCurrentTemp', result.master.heating.indoorTempControl
-              ? result.master.heating.indoorTemp
-              : result.master.heating.currentTemp
+            setValue('#tHeatCurrentTemp', result.master.heating.smart_control
+              ? result.master.heating.indoor_temp
+              : result.master.heating.current_temp
             );
-            setValue('#tDhwCurrentTemp', result.master.dhw.currentTemp);
+            setValue('#tDhwCurrentTemp', result.master.dhw.current_temp);
 
 
             // SLAVE
-            setValue('.sMemberId', result.slave.memberId);
-            setValue('.sVendor', memberIdToVendor(result.slave.memberId));
+            setValue('.sMemberId', result.slave.member_id);
+            setValue('.sVendor', memberIdToVendor(result.slave.member_id));
             setValue('.sFlags', result.slave.flags);
             setValue('.sType', result.slave.type);
-            setValue('.sAppVersion', result.slave.appVersion);
-            setValue('.sProtocolVersion', result.slave.protocolVersion);
+            setValue('.sAppVersion', result.slave.app_version);
+            setValue('.sProtocolVersion', result.slave.protocol_version);
 
             setStatus(
               '.sConnected',
@@ -767,12 +755,12 @@
             setValue('.sPowerMax', result.slave.power.max);
 
             setState('.sHeatActive', result.slave.heating.active);
-            setValue('.sHeatMinTemp', result.slave.heating.minTemp);
-            setValue('.sHeatMaxTemp', result.slave.heating.maxTemp);
+            setValue('.sHeatMinTemp', result.slave.heating.min_temp);
+            setValue('.sHeatMaxTemp', result.slave.heating.max_temp);
 
             setState('.sDhwActive', result.slave.dhw.active);
-            setValue('.sDhwMinTemp', result.slave.dhw.minTemp);
-            setValue('.sDhwMaxTemp', result.slave.dhw.maxTemp);
+            setValue('.sDhwMinTemp', result.slave.dhw.min_temp);
+            setValue('.sDhwMaxTemp', result.slave.dhw.max_temp);
 
             setStatus(
               '.sFaultActive',
@@ -820,20 +808,25 @@
               result.master.heating.blocking ? "success" : "error",
               result.master.heating.blocking ? "red" : "green"
             );
-            setState('.mHeatIndoorTempControl', result.master.heating.indoorTempControl);
+            setState('.mHeatSmartControl', result.master.heating.smart_control);
             setStatus(
               '.mHeatOverheat',
               result.master.heating.overheat ? "success" : "error",
               result.master.heating.overheat ? "red" : "green"
             );
-            setValue('.mHeatSetpointTemp', result.master.heating.setpointTemp);
-            setValue('.mHeatTargetTemp', result.master.heating.targetTemp);
-            setValue('.mHeatCurrTemp', result.master.heating.currentTemp);
-            setValue('.mHeatRetTemp', result.master.heating.returnTemp);
-            setValue('.mHeatIndoorTemp', result.master.heating.indoorTemp);
-            setValue('.mHeatOutdoorTemp', result.master.heating.outdoorTemp);
-            setValue('.mHeatMinTemp', result.master.heating.minTemp);
-            setValue('.mHeatMaxTemp', result.master.heating.maxTemp);
+            setStatus(
+              '.mHeatFreezing',
+              result.master.heating.freezing ? "success" : "error",
+              result.master.heating.freezing ? "red" : "green"
+            );
+            setValue('.mHeatSetpointTemp', result.master.heating.setpoint_temp);
+            setValue('.mHeatTargetTemp', result.master.heating.target_temp);
+            setValue('.mHeatCurrTemp', result.master.heating.current_temp);
+            setValue('.mHeatRetTemp', result.master.heating.return_temp);
+            setValue('.mHeatIndoorTemp', result.master.heating.indoor_temp);
+            setValue('.mHeatOutdoorTemp', result.master.heating.outdoor_temp);
+            setValue('.mHeatMinTemp', result.master.heating.min_temp);
+            setValue('.mHeatMaxTemp', result.master.heating.max_temp);
 
             setState('.mDhwEnabled', result.master.dhw.enabled);
             setStatus(
@@ -841,11 +834,11 @@
               result.master.dhw.overheat ? "success" : "error",
               result.master.dhw.overheat ? "red" : "green"
             );
-            setValue('.mDhwTargetTemp', result.master.dhw.targetTemp);
-            setValue('.mDhwCurrTemp', result.master.dhw.currentTemp);
-            setValue('.mDhwRetTemp', result.master.dhw.returnTemp);
-            setValue('.mDhwMinTemp', result.master.dhw.minTemp);
-            setValue('.mDhwMaxTemp', result.master.dhw.maxTemp);
+            setValue('.mDhwTargetTemp', result.master.dhw.target_temp);
+            setValue('.mDhwCurrTemp', result.master.dhw.current_temp);
+            setValue('.mDhwRetTemp', result.master.dhw.return_temp);
+            setValue('.mDhwMinTemp', result.master.dhw.min_temp);
+            setValue('.mDhwMaxTemp', result.master.dhw.max_temp);
 
             setStatus(
               '.mNetworkConnected',
@@ -858,81 +851,40 @@
               result.master.emergency.state ? "success" : "error",
               result.master.emergency.state ? "red" : "green"
             );
-            if (result.master.bypassRelay != undefined) {
-              newVars.bypassRelay.enabled = result.master.bypassRelay.enabled;
-              const bypassRelayInput = document.querySelector('#tBypassEnabled');
-              if (bypassRelayInput) {
-                bypassRelaySyncing = true;
-                bypassRelayInput.checked = result.master.bypassRelay.enabled;
-                bypassRelaySyncing = false;
+            const bypass = result.master.bypassRelay;
+            const contact = result.master.dryContact;
+            const bypassInput = document.querySelector('#tBypassEnabled');
+            const contactInput = document.querySelector('#tDryContactEnabled');
+            document.querySelector('.tBypass').classList.toggle('hidden', !bypass?.supported);
+            document.querySelector('.tDryContact').classList.toggle('hidden', !contact?.supported);
+            if (bypass?.supported) {
+              if (!bypassInput.hasAttribute('aria-busy')) {
+                bypassInput.checked = bypass.enabled;
+                bypassInput.disabled = false;
               }
-              setState('.mBypassRelayState', result.master.bypassRelay.state);
-
-              if (result.master.bypassRelay.supported) {
-                show('.tBypass');
-                document.querySelector('#tBypassEnabled').removeAttribute('disabled');
-              } else {
-                hide('.tBypass');
-                document.querySelector('#tBypassEnabled').setAttribute('disabled', true);
-                setState('.mBypassRelayState', false);
+              setState('.mBypassRelayState', bypass.state);
+            }
+            if (contact?.supported) {
+              if (!contactInput.hasAttribute('aria-busy')) {
+                contactInput.checked = contact.state;
+                contactInput.disabled = !contact.manualControl;
               }
-            } else {
-              hide('.tBypass');
-              setState('.mBypassRelayState', false);
+              document.querySelector('.tDryContact').classList.toggle('thermostat-locked', !contact.manualControl);
+              setState('.mDryContactState', contact.state);
+              setTextValue('.mDryContactSource', getDryContactSourceLabel(contact.source));
             }
 
-            if (result.master.dryContact != undefined) {
-              newVars.dryContact.enabled = result.master.dryContact.enabled;
-              const dryContactManualControl = !!result.master.dryContact.manualControl;
-              const dryContactInput = document.querySelector('#tDryContactEnabled');
-              const dryContactNode = document.querySelector('.tDryContact');
-              if (dryContactInput) {
-                dryContactSyncing = true;
-                dryContactInput.checked = result.master.dryContact.state;
-                dryContactSyncing = false;
-              }
-              setState('.mDryContactState', result.master.dryContact.state);
-              setValue('.mDryContactSource', getDryContactSourceLabel(result.master.dryContact.source));
-
-              if (result.master.dryContact.supported) {
-                show('.tDryContact');
-                if (dryContactManualControl) {
-                  document.querySelector('#tDryContactEnabled').removeAttribute('disabled');
-                  if (dryContactNode) {
-                    dryContactNode.classList.remove('thermostat-locked');
-                  }
-                } else {
-                  document.querySelector('#tDryContactEnabled').setAttribute('disabled', true);
-                  if (dryContactNode) {
-                    dryContactNode.classList.add('thermostat-locked');
-                  }
-                }
-              } else {
-                hide('.tDryContact');
-                document.querySelector('#tDryContactEnabled').setAttribute('disabled', true);
-                setState('.mDryContactState', false);
-                setValue('.mDryContactSource', getDryContactSourceLabel('manual'));
-                if (dryContactNode) {
-                  dryContactNode.classList.add('thermostat-locked');
-                }
-              }
-            } else {
-              hide('.tDryContact');
-              setState('.mDryContactState', false);
-              setValue('.mDryContactSource', getDryContactSourceLabel('manual'));
-            }
-
-            setState('.mExtPumpState', result.master.externalPump.state);
-            setState('.mCascadeControlInput', result.master.cascadeControl.input);
-            setState('.mCascadeControlOutput', result.master.cascadeControl.output);
+            setState('.mExtPumpState', result.master.ext_pump.state);
+            setState('.mCascadeControlInput', result.master.cascade_control.input);
+            setState('.mCascadeControlOutput', result.master.cascade_control.output);
 
             const tHeat = document.querySelector('.tHeat');
-            tHeat.dataset.min = result.master.heating.minTemp;
-            tHeat.dataset.max = result.master.heating.maxTemp;
+            tHeat.dataset.min = result.master.heating.min_temp;
+            tHeat.dataset.max = result.master.heating.max_temp;
 
             const tDhw = document.querySelector('.tDhw');
-            tDhw.dataset.min = result.master.dhw.minTemp;
-            tDhw.dataset.max = result.master.dhw.maxTemp;
+            tDhw.dataset.min = result.master.dhw.min_temp;
+            tDhw.dataset.max = result.master.dhw.max_temp;
 
             setBusy('#dashboard-busy', '#dashboard-container', false);
 
@@ -987,34 +939,34 @@
                 sData.connected ? "green" : "red",
                 sensorNode
               );
-              setValue(".sName", sensorDisplayName(sData.name, sData.purpose), sensorNode);
+              setTextValue(".sName", sensorDisplayName(sData.name, sData.purpose), sensorNode);
               setValue(".sValue", "", sensorNode);
 
               const statusNode = sensorNode.querySelector(`.sStatusContainer`);
               if (statusNode) {
-                statusNode.dataset.tooltip = `${sData.signalQuality}%`;
+                statusNode.dataset.tooltip = `${sData.signal_quality}%`;
               }
 
-              if (sData.value !== undefined) {
+              if (Number.isFinite(sData.value)) {
                 const sUnit = purposeUnit(sData.purpose, unitSystem);
                 appendValue(".sValue", `<b>${sData.value.toFixed(2)}</b> ${sUnit !== null ? sUnit : ``}`, `<br />`, sensorNode);
               }
 
-              if (sData.temperature !== undefined) {
+              if (Number.isFinite(sData.temperature)) {
                 const sUnit = temperatureUnit(unitSystem);
                 appendValue(".sValue", `${i18n('dashboard.sensors.values.temp')}: <b>${sData.temperature.toFixed(2)}</b> ${sUnit !== null ? sUnit : ``}`, `<br />`, sensorNode);
               }
 
-              if (sData.humidity !== undefined) {
+              if (Number.isFinite(sData.humidity)) {
                 appendValue(".sValue", `${i18n('dashboard.sensors.values.humidity')}: <b>${sData.humidity.toFixed(2)}</b> %`, `<br />`, sensorNode);
               }
 
-              if (sData.battery !== undefined) {
+              if (Number.isFinite(sData.battery)) {
                 appendValue(".sValue", `${i18n('dashboard.sensors.values.battery')}: <b>${sData.battery.toFixed(2)}</b> %`, `<br />`, sensorNode);
               }
 
-              if (sData.rssi !== undefined) {
-                appendValue(".sValue", `${i18n('dashboard.sensors.values.rssi')}: <b>${sData.rssi.toFixed(0)}</b> ${i18n('dbm')}`, `<br />`, sensorNode);
+              if (Number.isFinite(sData.rssi)) {
+                appendValue(".sValue", `${i18n('dashboard.sensors.values.rssi')}: <b>${sData.rssi.toFixed(0)}</b> ${i18n('units.dbm')}`, `<br />`, sensorNode);
               }
             }
 
