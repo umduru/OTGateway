@@ -72,7 +72,7 @@ jobs:
                 [
                   .[]
                   | select(type == "array")
-                  | select(.[0] | startswith("env:"))
+                  | select(.[0] == "env:umdu_ot")
                   | {
                       name: (.[0] | sub("^env:"; "")),
                       title: ([.[1][] | select(.[0] == "custom_title") | .[1]][0])
